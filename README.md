@@ -1,20 +1,19 @@
-## YOLOv8 Live Object Detection Android Application
+# JeepQTrack Device
 
-### Notice
-This project has been moved to a new repository. You can find the latest version and updates [here](https://github.com/surendramaran/YOLO).
+This Android app is the onboard passenger counter for [JeepQTrack](https://github.com/andytechh/JeepQTrack), a defended capstone for the Donsol–Daraga jeepney terminal. It uses a camera and a project-trained YOLOv8 model to count passengers. The companion mobile app provides the commuter and staff interfaces.
 
-### Description
-This Android application is designed to perform live object detection using the YOLOv8 machine learning model. YOLOv8 (You Only Look Once version 8) is known for its real-time object detection capabilities, and this app brings that functionality to Android devices.
+## Processing flow
 
-### Getting Started
-To use this repository for any custom YOLOv8 Object detection model, follow these steps:
-1. Clone this repository to your local machine using `git clone https://github.com/surendramaran/YOLOv8-TfLite-Object-Detector`.
-2. Put your .tflite model and .txt label file inside the assets folder
-3. Rename paths of your model and labels file in Constants.kt file
-4. **Build and Run:**
+1. CameraX captures frames on the onboard Android device.
+2. TensorFlow Lite runs the detector on the device using the configured model and labels.
+3. The app uses detections to support passenger counting. A detection in one frame is distinct from a passenger count over time.
 
-### Contributing
-Contributions are welcome! If you want to contribute to this project, feel free to fork the repository and submit a pull request with your changes.
+## Development setup
 
-### Contact
-For any questions or feedback, feel free to contact [surendramaran8@gmail.com] or open an [issue](https://github.com/surendramaran/YOLOv8-TfLite-Object-Detector/issues/new) in the repository.
+Open this repository in Android Studio and sync Gradle. The app targets devices running Android 8.0 (API 26) or later. Check the model and label assets and their paths in `Constants.kt` before running on a camera-equipped device. Grant camera permission when prompted.
+
+For a functional check, compare the displayed count against a manually counted test sequence. Include an empty scene and a person who stays visible across several frames.
+
+## Original detector
+
+This project builds on [Surendramaran’s YOLOv8 TensorFlow Lite detector](https://github.com/surendramaran/YOLOv8-TfLite-Object-Detector). The upstream maintainer now develops [YOLO](https://github.com/surendramaran/YOLO). The links here credit the underlying detector and its original author.
